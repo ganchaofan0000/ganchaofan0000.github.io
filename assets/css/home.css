@@ -22,6 +22,7 @@
   --copy: #384357;
   --light: #616e84;
   --blue: #2558ca;
+  --contact: #087368;
   --button: #285bd4;
   --tint: #eff4ff;
   --line: #e3e8f1;
@@ -37,6 +38,7 @@
   --copy: #cad5e9;
   --light: #9eafc9;
   --blue: #93b7ff;
+  --contact: #65dfcf;
   --button: #315ed1;
   --tint: #1b2a47;
   --line: #27354a;
@@ -165,6 +167,7 @@ h1 span {
 .bio p a, .news li a, .degrees p a, .preprint { color: var(--blue); font-weight: 550; }
 .bio p a:hover, .news li a:hover, .authors a:hover, .degrees p a:hover, .preprint:hover, footer a:hover { text-decoration: underline; text-underline-offset: .19em; }
 .bio strong, .news strong { font-weight: 650; }
+.bio .collaboration { color: var(--contact); font-weight: 500; text-wrap: balance; }
 .social { display: flex; align-items: center; gap: 12px; margin-top: 26px; font-size: .95rem; font-weight: 600; flex-wrap: wrap; }
 .social a {
   display: flex;
