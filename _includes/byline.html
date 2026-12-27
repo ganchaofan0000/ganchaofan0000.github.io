@@ -1,0 +1,14 @@
+<p class="authors">
+  {%- for name in include.paper.authors -%}
+    {%- assign link = site.data.people[name] -%}
+    {%- if name == "Chaofan Gan" -%}
+      <strong>{{ name }}</strong>
+    {%- elsif link -%}
+      <a href="{{ link | escape }}">{{ name }}</a>
+    {%- else -%}
+      {{ name }}
+    {%- endif -%}
+    {%- if include.paper.equal and forloop.index <= include.paper.equal -%}<sup title="Equal contribution">*</sup>{%- endif -%}
+    {%- unless forloop.last -%}, {% endunless -%}
+  {%- endfor -%}
+</p>

@@ -1,0 +1,31 @@
+- date: "2026-12"
+  icon: award
+  text: 'Three of our papers were accepted at **ICLR 2027**, including my first-author paper [VGGA](#vgga).'
+
+- date: "2026-05"
+  icon: award
+  text: 'Our paper [VidLaDA](#vidlada) on efficient video understanding was accepted at **ICML 2026**.'
+
+- date: "2026-01"
+  icon: award
+  text: 'My first-author paper on [Detail Guidance](#dg) was accepted at **ICLR 2026**.'
+
+- date: "2025-12"
+  icon: work
+  text: 'I joined the [Seedance team at ByteDance](https://seed.bytedance.com/en/seedance2_0) as an intern.'
+
+- date: "2025-09"
+  icon: award
+  text: 'My first-author paper on [Diffusion Transformer Feature (DiTF)](#ditf) was accepted at **NeurIPS 2025**.'
+
+- date: "2024-10"
+  icon: plane
+  text: 'I’m heading to Melbourne for **ACM Multimedia 2024**. See you there!'
+
+- date: "2024-09"
+  icon: award
+  text: '[MECD](#mecd) was selected for a **Spotlight** presentation at **NeurIPS 2024**.'
+
+- date: "2024-07"
+  icon: award
+  text: 'My first-author paper on [2D–3D Retrieval with Noisy Labels](#dac) was accepted at **ACM Multimedia 2024**.'

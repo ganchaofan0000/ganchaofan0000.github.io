@@ -1,0 +1,165 @@
+---
+layout: home
+permalink: /
+project_topics:
+  - Generative Representation Learning
+  - Video Understanding
+  - Multimodal Reasoning
+  - Noise Learning
+excerpt: "Chaofan Gan · Computer vision research at Shanghai Jiao Tong University and Monash University. Diffusion transformers, video understanding and learning with noisy labels."
+redirect_from:
+  - /about/
+  - /about.html
+---
+
+<section class="intro" id="about-me" aria-labelledby="name">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="container profile">
+    <h1 id="name">Chaofan Gan <span lang="zh-Hans">甘超凡</span></h1>
+    <div class="portrait">
+      <img src="{{ site.author.avatar | relative_url }}" alt="Chaofan Gan" width="244" height="244" fetchpriority="high">
+    </div>
+    <div class="bio">
+      <p>I’m a joint PhD candidate at <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a> and <a href="https://www.monash.edu/">Monash University</a>, advised by <a href="{{ site.data.people['Weiyao Lin'] }}">Prof. Weiyao Lin</a> and <a href="{{ site.data.people['Mehrtash Harandi'] }}">Prof. Mehrtash Harandi</a>.
+        I earned my bachelor’s degree in Software Engineering from <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology</a> in 2022.</p>
+      <p id="-research-interests">My research centers on <strong> Generative Representation Learning</strong>. 
+        I aim to bridge visual generation and understanding by exploring the role of visual 
+        representations in both tasks. My long-term goal is to leverage advances in each to 
+        drive further progress in the other.</p>
+      <div class="social">
+        <a class="email" href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+        <a href="{{ site.author.googlescholar | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
+        <a href="https://github.com/{{ site.author.github }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        {% if site.author.resume %}
+          <a href="{{ site.author.resume | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>CV</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container block news" id="news" aria-labelledby="-news">
+  <div class="section-head">
+    <h2 id="-news">News</h2>
+    {% if site.data.news.size > 3 %}
+      <button type="button" class="more" aria-expanded="false" aria-controls="timeline" hidden>
+        <span>View all news</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+    {% endif %}
+  </div>
+  <ol id="timeline">
+    {% for item in site.data.news %}
+      <li>
+        <time datetime="{{ item.date }}">{{ item.date | append: '-01' | date: '%b %Y' }}</time>
+        <svg class="icon {{ item.icon }}" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg>
+        {{ item.text | markdownify }}
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% assign projects = site.data.papers | where_exp: 'paper', 'paper.project' %}
+{% assign topics = projects | group_by_exp: 'paper', 'paper.project.topic' %}
+{% assign topic_names = topics | map: 'name' %}
+{% assign topic_order = page.project_topics | concat: topic_names | uniq %}
+<section class="container block projects" id="projects" aria-labelledby="-selected-projects">
+  <div class="section-head">
+    <h2 id="-selected-projects">Selected Projects</h2>
+  </div>
+  {% for topic_name in topic_order %}
+  {% assign topic = topics | where: 'name', topic_name | first %}
+  {% unless topic %}{% continue %}{% endunless %}
+  <section class="project-group" aria-labelledby="-{{ topic.name | slugify }}">
+    <h3 id="-{{ topic.name | slugify }}">{{ topic.name }}</h3>
+    {% for paper in topic.items %}
+      {% assign project = paper.project %}
+      {% assign figure = '/images/' | append: project.image | relative_url %}
+      <article class="project" id="{{ paper.id }}" aria-labelledby="{{ paper.id }}-title">
+        {% include preview.html %}
+        <div class="project-meta">
+          <strong>{{ paper.venue }} {{ paper.year }}</strong>
+          {% if paper.award %}<span class="honor">{{ paper.award }}</span>{% endif %}
+        </div>
+        <h4 id="{{ paper.id }}-title"><a href="{{ paper.paper }}">{{ paper.title }}</a></h4>
+        <p class="summary">{{ project.summary }}</p>
+        <div class="resources">
+          <a href="{{ paper.paper }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+          {% if paper.preprint %}<a href="{{ paper.preprint }}">arXiv</a>{% endif %}
+          {% if paper.code %}<a href="{{ paper.code }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>{% endif %}
+          {% if paper.website %}<a href="{{ paper.website | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Project</a>{% endif %}
+          <button type="button" class="details" aria-haspopup="dialog" hidden>Details<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <dialog aria-labelledby="dialog-{{ paper.id }}">
+          <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+          <p class="venue">{{ paper.venue }} {{ paper.year }}{% if paper.award %} · {{ paper.award }}{% endif %}</p>
+          <h3 id="dialog-{{ paper.id }}">{{ paper.title }}</h3>
+          {% include byline.html paper=paper %}
+          {% if paper.equal %}<p class="note">* Equal contribution</p>{% endif %}
+          <a href="{{ figure }}" class="figure" target="_blank" rel="noopener" aria-label="Open full-size figure for {{ project.name }} in a new tab">
+            <img loading="lazy" src="{{ figure }}" alt="{{ project.alt | escape }}">
+          </a>
+          {% if project.figures %}
+            <p class="credit"><a href="{{ paper.preprint | default: paper.paper }}">{{ project.figures }} in the paper</a>{% if project.cc_by %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% endif %}</p>
+          {% endif %}
+          <p>{{ project.description | default: project.summary }}</p>
+          {% if paper.id == 'dg' %}
+            <div class="compare">
+              <img loading="lazy" decoding="async" src="{{ '/images/detail-cfg.webp' | relative_url }}" alt="Cat with a golden wrap, generated with classifier-free guidance">
+              <img loading="lazy" decoding="async" src="{{ '/images/detail-dg.webp' | relative_url }}" alt="The same scene with Detail Guidance added">
+              <span class="caption left">CFG</span><span class="caption right">CFG + DG</span>
+              <div class="split"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare generation with and without Detail Guidance" hidden>
+            </div>
+          {% endif %}
+        </dialog>
+      </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</section>
+
+<section class="container block" id="publications" aria-labelledby="-publications">
+  <div class="section-head">
+    <h2 id="-publications">Publications</h2>
+    <a class="more" href="{{ site.author.googlescholar | escape }}">Google Scholar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <ol class="papers">
+    {% for paper in site.data.papers %}
+      <li>
+        <div class="venue">{{ paper.venue }} {{ paper.year }}{% if paper.award %}<span class="honor">{{ paper.award }}</span>{% endif %}</div>
+        <div>
+          <h3><a href="{{ paper.paper }}">{{ paper.title }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+          {% include byline.html paper=paper %}
+          {% if paper.preprint and paper.project == nil %}<a class="preprint" href="{{ paper.preprint }}">arXiv</a>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="container block" id="education" aria-labelledby="-educations">
+  <div class="section-head"><h2 id="-educations">Education</h2></div>
+  <ul class="degrees">
+    <li>
+      <span>Sep 2022 – Present</span>
+      <div>
+        <h3><a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a></h3>
+        <p>Joint PhD candidate in Information and Communication Engineering, <a href="https://www.seiee.sjtu.edu.cn/">SEIEE</a></p>
+      </div>
+    </li>
+    <li>
+      <span>Sep 2022 – Present</span>
+      <div>
+        <h3><a href="https://www.monash.edu/">Monash University</a></h3>
+        <p>Joint PhD candidate in Electrical and Computer Systems Engineering</p>
+      </div>
+    </li>
+    <li>
+      <span>Sep 2018 – Jun 2022</span>
+      <div>
+        <h3><a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology</a></h3>
+        <p>Undergraduate degree in Software Engineering · Top 5%</p>
+      </div>
+    </li>
+  </ul>
+</section>

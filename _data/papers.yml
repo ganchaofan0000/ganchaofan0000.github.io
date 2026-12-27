@@ -1,0 +1,143 @@
+# Most recent first. Add a "project" block to feature a paper in Selected Projects.
+- id: vgga
+  title: "VGGA: Geometry-Grounded Autoencoder for Video Generation"
+  authors: [Chaofan Gan, Yian Zhao, Shijie Li, Tieyuan Chen, Zicheng Zhao, Mehrtash Harandi, Weiyao Lin]
+  equal: 2
+  venue: ICLR
+  year: 2027
+  paper: https://openreview.net/forum?id=2uR6Yp7Z0K
+  preprint: https://arxiv.org/abs/2610.16204
+  project:
+    name: VGGA
+    topic: Generative Representation Learning
+    summary: VGGA learns  geometry-aware video latents with explicit geometric supervision, facilitating downstream video generation.
+    description: A camera records a 3D scene as a series of flat images. We train VGGA to reconstruct those images, estimate depth, track motion and predict how the scene looks from a new viewpoint. This gives the video generator a compact representation of the scene’s geometry.
+    image: paper_vgga.png
+    alt: A 3D scene projected into video frames illustrates how VGGA captures depth, motion and changes in viewpoint.
+    figures: Fig. 1
+    cc_by: true
+
+- id: amvl
+  title: Multimodal Continuous Reasoning via Asymmetric Mutual Variational Learning
+  authors: [Shijie Li, Yilin Gao, Siyuan Yang, Tieyuan Chen, Chaofan Gan, Zhihao He, Zicheng Zhao, Yuyu Guo, Weiyao Lin, Hang Yu]
+  equal: 2
+  venue: ICLR
+  year: 2027
+  paper: https://openreview.net/forum?id=FR6hIon4lL
+  preprint: https://arxiv.org/abs/2607.00461
+  project:
+    name: AMVL
+    topic: Multimodal Reasoning
+    summary: AMVL helps vision-language models reason about visual details without having to put each intermediate step into words.
+    description: During training, a model can use the correct answer as a shortcut. AMVL aligns two ways of reasoning about an image and a question. One has access to the answer during training, while the other learns to work from the image and question alone.
+    image: amvl-framework.png
+    alt: Two distributions over latent reasoning steps guide the vision-language model as it learns to answer a question.
+    figures: Fig. 1
+    cc_by: true
+
+- id: vidlada
+  title: "VidLaDA: Bidirectional Diffusion Large Language Models for Efficient Video Understanding"
+  authors: [Zhihao He, Tieyuan Chen, Kangyu Wang, Ziran Qin, Yang Shao, Chaofan Gan, Shijie Li, Zuxuan Wu, Weiyao Lin]
+  venue: ICML
+  year: 2026
+  paper: https://proceedings.mlr.press/v306/he26c.html
+  preprint: https://arxiv.org/abs/2601.17868
+  code: https://github.com/ShareLab-SII/VidLaDA
+  project:
+    name: VidLaDA
+    topic: Video Understanding
+    summary: VidLaDA connects clues across video frames with bidirectional attention and generates multiple parts of an answer in parallel.
+    description: To answer a question about an action, VidLaDA can use evidence from both earlier and later frames. Its MARS-Cache reuses visual features that change little across decoding steps, so the model spends less time processing the same frames.
+    image: paper_vidlada.png
+    alt: VidLaDA encodes a sequence of video frames and uses a diffusion language model to predict answer tokens in parallel.
+    figures: Fig. 1
+    cc_by: true
+
+- id: dg
+  title: Massive Activations are the Key to Local Detail Synthesis in Diffusion Transformers
+  authors: [Chaofan Gan, Zicheng Zhao, Yuanpeng Tu, Xi Chen, Ziran Qin, Tieyuan Chen, Mehrtash Harandi, Weiyao Lin]
+  venue: ICLR
+  year: 2026
+  paper: https://proceedings.iclr.cc/paper_files/paper/2026/hash/ab6e7ad2354f350b451b5a8e14d04f51-Abstract-Conference.html
+  preprint: https://arxiv.org/abs/2510.11538
+  code: https://github.com/ganchaofan0000/DG
+  website: /project_dg/
+  project:
+    name: Detail Guidance
+    topic: Generative Representation Learning
+    summary: We found that Massive Activations (MAs) in DiTs drive fine-grained detail synthesis and propose Detail Guidance (DG) to leverage them for enhanced visual details.
+    description: A diffusion transformer can change the texture of a cat’s fur without changing the scene. We traced this effect to a few unusually large activations. Detail Guidance (DG) adjusts their influence during generation and can be combined with classifier-free guidance (CFG).
+    image: paper_DG.png
+    alt: Images generated with and without Detail Guidance, with close-ups of the cat’s fur and the textures in a sunlit room.
+    figures: Fig. 1
+    cc_by: true
+
+- id: mecd-plus
+  title: "MECD+: Unlocking Event-Level Causal Graph Discovery for Video Reasoning"
+  authors: [Tieyuan Chen, Huabin Liu, Yi Wang, Yihang Chen, Tianyao He, Chaofan Gan, Huanyu He, Weiyao Lin]
+  venue: IEEE TPAMI
+  year: 2026
+  paper: https://doi.org/10.1109/TPAMI.2025.3626549
+  preprint: https://arxiv.org/abs/2501.07227
+
+- id: ditf
+  title: Unleashing Diffusion Transformers for Visual Correspondence by Modulating Massive Activations
+  authors: [Chaofan Gan, Yuanpeng Tu, Xi Chen, Tieyuan Chen, Yuxi Li, Mehrtash Harandi, Weiyao Lin]
+  venue: NeurIPS
+  year: 2025
+  paper: https://proceedings.neurips.cc/paper_files/paper/2025/hash/a654298de44ec95dec28aa37e8d0af51-Abstract-Conference.html
+  preprint: https://arxiv.org/pdf/2505.18584
+  code: https://github.com/ganchaofan0000/DiTF
+  project:
+    name: DiTF
+    topic: Generative Representation Learning
+    summary: DiTF transforms pretrained image generators into training-free feature extractors for downstream visual understanding tasks.
+    description: To match the same object across images, we need features that distinguish parts of the object. We study how adaptive layer normalization changes these features in diffusion transformers and use it to reduce the influence of unusually large activations.
+    image: paper_DiTF.png
+    alt: Input images and feature maps before and after adaptive layer normalization in SD3.5 and FLUX.
+    figures: Fig. 5
+    cc_by: true
+
+# - id: mca
+#   title: "MCA: 2D-3D Retrieval with Noisy Labels Via Multi-Level Adaptive Correction and Alignment"
+#   authors: [Gui Zou, Chaofan Gan, Chern Hong Lim, Supavadee Aramvith, Weiyao Lin]
+#   venue: ICMEW
+#   year: 2025
+#   paper: https://doi.org/10.1109/ICMEW68306.2025.11152248
+
+- id: dac
+  title: "DAC: 2D-3D Retrieval with Noisy Labels via Divide-and-Conquer Alignment and Correction"
+  authors: [Chaofan Gan, Yuanpeng Tu, Yuxi Li, Weiyao Lin]
+  venue: ACM MM
+  year: 2024
+  paper: https://doi.org/10.1145/3664647.3680859
+  preprint: https://arxiv.org/pdf/2407.17779
+  code: https://github.com/ganchaofan0000/DAC
+  project:
+    name: DAC
+    topic: Noise Learning
+    summary: DAC estimates which labels to trust and corrects unreliable ones so that a 2D photo can retrieve the right 3D shape.
+    description: How can a model learn to match an image to a point cloud if either one might be mislabeled? We use information from both modalities to estimate label reliability, then adapt how the model aligns features and corrects labels for each group of examples.
+    image: paper_dac.png
+    alt: DAC divides examples by label reliability and aligns image features with 3D point cloud features.
+    figures: Fig. 3
+    cc_by: true
+
+- id: mecd
+  title: "MECD: Unlocking Multi-Event Causal Discovery in Video Reasoning"
+  authors: [Tieyuan Chen, Huabin Liu, Tianyao He, Yihang Chen, Chaofan Gan, Xiao Ma, Cheng Zhong, Yang Zhang, Yingxue Wang, Hui Lin, Weiyao Lin]
+  equal: 2
+  venue: NeurIPS
+  year: 2024
+  award: Spotlight
+  paper: https://proceedings.neurips.cc/paper_files/paper/2024/hash/a8320b6b9d95798dc286a867c44742a1-Abstract-Conference.html
+  preprint: https://arxiv.org/pdf/2409.17647
+  code: https://github.com/tychen-SJTU/MECD-Benchmark
+  project:
+    name: MECD
+    topic: Video Understanding
+    summary: Which earlier events explain what happens next in a video? MECD tests whether models can distinguish cause and effect from timing alone.
+    description: In a video with several events, many actions precede an outcome but only some help explain it. We ask multimodal models to identify those links and build a causal graph, then test how well they handle misleading sequences of events.
+    image: mecd-framework.png
+    alt: The Video Granger Causality Model compares video and caption streams with and without a masked event to infer causal links.
+    figures: Fig. 3

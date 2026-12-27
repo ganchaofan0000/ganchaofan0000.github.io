@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 408">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#17142e"/><stop offset="1" stop-color="#493b6b"/>
+    </linearGradient>
+    <linearGradient id="panel" x2=".1" y2="1">
+      <stop stop-color="#9685d9"/><stop offset=".55" stop-color="#cbbde9"/><stop offset="1" stop-color="#8174bc"/>
+    </linearGradient>
+    <linearGradient id="front" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ccbeec"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".25" r=".78">
+      <stop stop-color="#ffe6ba"/><stop offset=".4" stop-color="#ffad71"/><stop offset=".8" stop-color="#ec683a"/><stop offset="1" stop-color="#c55349"/>
+    </radialGradient>
+    <g id="tile">
+      <path d="M0 0v-102l18 4V4Z" fill="#a69cda"/>
+      <path d="M0 0v-102l-27-5V-5Z" fill="url(#front)"/>
+      <path d="M-27-107l17-2 28 5-18 2Z" fill="white"/>
+      <path d="M0-102l18-2V-2L0 0Z" fill="#9583c8"/>
+      <path d="M-13-79v1m0 53v1" fill="none" stroke="#8270b0" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-27-57 0-52" stroke="#9281bf" fill="none"/>
+    </g>
+    <filter id="blur" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="5"/></filter>
+    <g id="scene">
+      <rect x="-114" y="-144" width="228" height="185" rx="12" fill="url(#panel)"/>
+      <ellipse cy="7" rx="88" ry="8" fill="#4b307d" opacity=".45" filter="url(#blur)"/>
+    </g>
+    <g id="sphere"><circle r="28" cy="-19" fill="url(#ball)"/></g>
+    <pattern id="film" width="26" height="16" patternUnits="userSpaceOnUse"><rect x="5" y="3" width="14" height="10" rx="2.5" fill="#d6cef5" opacity=".35"/></pattern>
+  </defs>
+  <path d="M0 0h840v408H0z" fill="url(#bg)"/>
+  <path d="M0 64h840v16H0zm0 240h840v16H0z" fill="url(#film)"/>
+  <g transform="translate(156 244)">
+    <use href="#scene"/><use href="#tile" x="70"/><use href="#tile" x="16" y="5"/><use href="#sphere" x="-68"/>
+    <path d="M-102-20h8m-14 9h16" stroke="#fff" opacity=".76" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(420 244)">
+    <use href="#scene"/><use href="#tile" x="65"/><use href="#tile" transform="translate(7 5) rotate(18)"/><use href="#sphere" x="-41"/>
+  </g>
+  <g transform="translate(684 244)">
+    <use href="#scene"/><use href="#tile" transform="translate(35 0) rotate(45)"/><use href="#tile" transform="translate(-17 4) rotate(62)"/><use href="#sphere" x="-54"/>
+  </g>
+  <path d="M156 346h528m-23-7 10 7-10 7m-264-14 10 7-10 7" stroke="#f6e6ff" fill="none" stroke-width="2" opacity=".7"/>
+  <g fill="#ffaf74" stroke="#413763" stroke-width="4">
+    <circle cx="156" cy="346" r="10"/><circle cx="420" cy="346" r="10"/><circle cx="684" cy="346" r="10"/>
+  </g>
+</svg>

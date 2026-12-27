@@ -1,4 +1,24 @@
 
+# Chaofan Gan · 甘超凡
+
+The [homepage](https://ganchaofan0000.github.io/) uses Jekyll. Edit the source files below and preview with `bundle exec jekyll serve --destination tmp/preview`. The tracked `_site/` directory is an old build and can contain outdated material.
+
+| To update | Edit |
+| --- | --- |
+| Introduction, research interests and education | [\_pages/about.html](_pages/about.html) |
+| Avatar, email, social links and optional public CV | [\_config.yml](_config.yml) |
+| Timeline | [\_data/news.yml](_data/news.yml), newest first, with months in quotes |
+| Publications and featured projects | [\_data/papers.yml](_data/papers.yml) and [\_data/people.yml](_data/people.yml) |
+| Layout and styles | [\_layouts/home.html](_layouts/home.html) and [home.css](assets/css/home.css) |
+
+Give each paper a unique, stable `id`. Add a `project` block to include it in Selected Projects and link to it from a news item using `[project name](#id)`. Projects with the same `project.topic` share a subheading. Set the group order in `project_topics` at the top of `_pages/about.html`. Unlisted topics appear last. Publications and projects within each group follow the order in `_data/papers.yml`.
+
+Set `project.image` to a filename in `images/` and describe the figure in `project.alt`. The preview and Details dialog use the same image. Prefer the paper’s framework diagram or a visual comparison that explains the method. Use `project.figures` for the figure number and set `project.cc_by: true` only for figures licensed under CC BY 4.0.
+
+The site serves DM Sans, Newsreader and a three-character subset of Ma Shan Zheng locally. Their licenses are in [assets/fonts/profile](assets/fonts/profile). The original template documentation follows.
+
+---
+
 <h1 align="center">
 AcadHomepage
 </h1>
